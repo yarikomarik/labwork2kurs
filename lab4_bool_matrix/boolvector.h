@@ -99,4 +99,4 @@ private:
     void maskExtraBits();
 };
 
-#endif // BITVECTOR_H
+#endif 

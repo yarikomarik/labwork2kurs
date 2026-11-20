@@ -74,11 +74,11 @@ int main()
     e.invertBits(0, 4, 0);              // инвертим первые 4
     std::cout << "e after invertBits= " << e[0] << "\n\n";
 
-    // запись через operator[] (BitReference внутри BitVector)
+    // запись через operator[] 
     std::cout << "c[0] = " << c[0] << "\n";
     c[0][2] = true;
-    c[0][3] = ~c[0][0];
-    std::cout << "c[0] after correct:" << c[0] << "\n";
+    c[0][0] = ~c[0][0];
+    std::cout << "c[0] after invert first:" << c[0] << "\n";
 
     return 0;
 }
