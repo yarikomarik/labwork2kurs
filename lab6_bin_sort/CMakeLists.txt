@@ -1,0 +1,1 @@
+add_executable(lab6_bin_sort main.cpp bin_sort.cpp bin_sort.h)
