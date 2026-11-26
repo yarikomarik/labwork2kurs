@@ -101,7 +101,7 @@ static int getBit(int x, int bit) {
 }
 
 // рекурсивная побитовая обменная сортировка
-static void bitwiseSortRec(vector<int>& a, int left, int right, int bit) {
+static void bitSortRec(vector<int>& a, int left, int right, int bit) {
     if (left >= right || bit < 0) {
         return;
     }
@@ -138,16 +138,16 @@ static void bitwiseSortRec(vector<int>& a, int left, int right, int bit) {
         }
     }
 
-    bitwiseSortRec(a, left, j, bit - 1);
-    bitwiseSortRec(a, i, right, bit - 1);
+    bitSortRec(a, left, j, bit - 1);
+    bitSortRec(a, i, right, bit - 1);
 }
 
 // Побитовая обменная сортировка, работающая с любыми числами
-void bitwiseSort(vector<int>& a) {
+void bitSort(vector<int>& a) {
     if (a.empty()) {
         return;
     }
 
     int maxBit = (int)(sizeof(int) * 8 - 1);
-    bitwiseSortRec(a, 0, (int)a.size() - 1, maxBit);
+    bitSortRec(a, 0, (int)a.size() - 1, maxBit);
 }

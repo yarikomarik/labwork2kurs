@@ -11,4 +11,4 @@ bool isSorted(const std::vector<int>& a);
 std::vector<int> generateArray(int n, int lo, int hi);
 std::vector<int> getOrGenerateArray(int n, int lo, int hi);
 
-void bitwiseSort(std::vector<int>& a);
+void bitSort(std::vector<int>& a);
