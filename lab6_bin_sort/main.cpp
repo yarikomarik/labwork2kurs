@@ -80,8 +80,7 @@ int main() {
 
             double avgTime = totalTime / 3;
 
-            cout << "bitSort: " << (allSorted ? "yes" : "no") 
-                 << ", time = " << fixed << setprecision(6) << avgTime << " s" << endl << endl;
+            cout << "bitSort: " << (allSorted ? "yes" : "no") << ", time = " << fixed << setprecision(6) << avgTime << " s" << endl << endl;
         }
     }
 
