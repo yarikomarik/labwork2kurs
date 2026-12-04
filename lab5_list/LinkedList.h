@@ -146,6 +146,7 @@ public:
     const_iterator end() const;
     const_iterator cbegin() const;
     const_iterator cend() const;
+    int IndexOf(const T& value) const;
 
     void push_front(const T& value);
     void push_back(const T& value);
@@ -176,9 +177,7 @@ public:
 
     LinkedList& operator+=(const LinkedList& other);
     LinkedList operator+(const LinkedList& other) const;
-
     friend std::ostream& operator<<(std::ostream& os, const LinkedList& list) {
-        os << list.sz;
         for (const_iterator ci = list.begin(); ci != list.end(); ++ci) {
             os << ' ' << *ci;
         }

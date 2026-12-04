@@ -76,7 +76,7 @@ vector<int> generateArray(int n, int lo, int hi) {
     return a;
 }
 
-// если файл уже есть — читаем, иначе создаём и сохраняем
+// если файл уже есть - читаем, иначе создаём и сохраняем
 vector<int> getOrGenerateArray(int n, int lo, int hi) {
     string filename = makeFileName(n, lo, hi);
     vector<int> a;

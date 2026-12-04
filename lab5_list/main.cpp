@@ -17,11 +17,21 @@ int main() {
     a.insert(1, 2);
     printList("after push/insert a", a);
     std::cout << "a.size(): " << a.size() << std::endl;
-    std::cout << "a[0] a[1] a[2] a[3]: "
-              << a[0] << " " << a[1] << " " << a[2] << " " << a[3] << std::endl;
+    std::cout << "a[0] a[1] a[2] a[3]: " << a[0] << " " << a[1] << " " << a[2] << " " << a[3] << std::endl;
 
-    std::cout << "a.find(3) != nullptr: " << (a.find(3) != nullptr) << std::endl;
-    std::cout << "a.find(10) == nullptr: " << (a.find(10) == nullptr) << std::endl;
+    int idx1 = a.IndexOf(3);
+    if (idx1 != -1) {
+      std::cout << "a.find(3): " << idx1 << std::endl;
+    } else {
+      std::cout << "a.find(3): -1" << std::endl;
+    }
+
+    idx1 = a.IndexOf(10);
+    if (idx1 != -1) {
+      std::cout << "a.find(10): " << idx1 << std::endl;
+    } else {
+      std::cout << "a.find(10): -1" << std::endl;
+    }
 
     std::cout << "a.insert_after(2, 25): " << a.insert_after(2, 25) << std::endl;
     printList("after insert_after", a);
@@ -56,7 +66,6 @@ int main() {
     std::cout << "d.size(): " << d.size() << std::endl;
 
     d.erase(25);
-    std::cout << "d.find(25) == nullptr: " << (d.find(25) == nullptr) << std::endl;
     printList("after erase(25)", d);
 
     d.erase_at(0);

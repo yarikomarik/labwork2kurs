@@ -383,4 +383,14 @@ LinkedList<T> LinkedList<T>::operator+(const LinkedList& other) const {
     return result;
 }
 
+template <typename T>
+int LinkedList<T>::IndexOf(const T& value) const {
+  int index = 0;
+  for (const_iterator it = begin(); it != end(); ++it) {
+    if (*it == value) return index;
+    ++index;
+  }
+  return -1;   // не нашли
+}
+
 #endif
