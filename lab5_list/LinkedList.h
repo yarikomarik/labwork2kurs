@@ -1,6 +1,7 @@
-#pragma once
+#ifndef LINKEDLIST_H
+#define LINKEDLIST_H
+
 #include <iostream>
-#include "LinkedList.cpp"
 
 template<typename T>
 struct ListNode {
@@ -8,7 +9,8 @@ struct ListNode {
     ListNode* prev;
     ListNode* next;
 
-    ListNode(const T& value, ListNode* p = 0, ListNode* n = 0) : data(value), prev(p), next(n) {}
+    ListNode(const T& value, ListNode* p = 0, ListNode* n = 0)
+        : data(value), prev(p), next(n) {}
 };
 
 template<typename T>
@@ -19,7 +21,8 @@ public:
         ListNode<T>* node;
         LinkedList<T>* owner;
 
-        iterator(ListNode<T>* n = 0, LinkedList<T>* o = 0) : node(n), owner(o) {}
+        iterator(ListNode<T>* n = 0, LinkedList<T>* o = 0)
+            : node(n), owner(o) {}
 
         T& operator*() { return node->data; }
         T* operator->() { return &node->data; }
@@ -64,9 +67,11 @@ public:
         const ListNode<T>* node;
         const LinkedList<T>* owner;
 
-        const_iterator(const ListNode<T>* n = 0, const LinkedList<T>* o = 0) : node(n), owner(o) {}
+        const_iterator(const ListNode<T>* n = 0, const LinkedList<T>* o = 0)
+            : node(n), owner(o) {}
 
-        const_iterator(const iterator& other) : node(other.node), owner(other.owner) {}
+        const_iterator(const iterator& other)
+            : node(other.node), owner(other.owner) {}
 
         const T& operator*() const { return node->data; }
         const T* operator->() const { return &node->data; }
@@ -118,6 +123,9 @@ private:
     ListNode<T>* head;
     ListNode<T>* tail;
     int sz;
+
+    ListNode<T>* mergeSortRec(ListNode<T>* node);
+    ListNode<T>* mergeRec(ListNode<T>* a, ListNode<T>* b);
 
 public:
     LinkedList();
@@ -189,3 +197,7 @@ public:
         return is;
     }
 };
+
+#include "LinkedList.cpp"
+
+#endif

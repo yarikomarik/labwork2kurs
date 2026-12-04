@@ -1,23 +1,30 @@
+#ifndef LINKEDLIST_CPP
+#define LINKEDLIST_CPP
+
 #include "LinkedList.h"
 
-template<typename T> LinkedList<T>::LinkedList() : head(0), tail(0), sz(0) {}
+template<typename T>
+LinkedList<T>::LinkedList() : head(0), tail(0), sz(0) {}
 
-template<typename T> LinkedList<T>::LinkedList(const T* arr, int n) : head(0), tail(0), sz(0) {
-    for (int i = 0; i < n; ++i) 
-        push_back(arr[i]);
+template<typename T>
+LinkedList<T>::LinkedList(const T* arr, int n) : head(0), tail(0), sz(0) {
+    for (int i = 0; i < n; ++i) push_back(arr[i]);
 }
 
-template<typename T> LinkedList<T>::LinkedList(const LinkedList& other) : head(0), tail(0), sz(0) {
+template<typename T>
+LinkedList<T>::LinkedList(const LinkedList& other) : head(0), tail(0), sz(0) {
     for (const_iterator ci = other.begin(); ci != other.end(); ++ci) {
         push_back(*ci);
     }
 }
 
-template<typename T> LinkedList<T>::~LinkedList() {
+template<typename T>
+LinkedList<T>::~LinkedList() {
     clear();
 }
 
-template<typename T> LinkedList<T>& LinkedList<T>::operator=(const LinkedList& other) {
+template<typename T>
+LinkedList<T>& LinkedList<T>::operator=(const LinkedList& other) {
     if (this != &other) {
         LinkedList tmp(other);
         swap(tmp);
@@ -25,15 +32,18 @@ template<typename T> LinkedList<T>& LinkedList<T>::operator=(const LinkedList& o
     return *this;
 }
 
-template<typename T> int LinkedList<T>::size() const {
+template<typename T>
+int LinkedList<T>::size() const {
     return sz;
 }
 
-template<typename T> bool LinkedList<T>::isEmpty() const {
+template<typename T>
+bool LinkedList<T>::isEmpty() const {
     return sz == 0;
 }
 
-template<typename T> void LinkedList<T>::swap(LinkedList& other) {
+template<typename T>
+void LinkedList<T>::swap(LinkedList& other) {
     ListNode<T>* h = head;
     head = other.head;
     other.head = h;
@@ -47,7 +57,8 @@ template<typename T> void LinkedList<T>::swap(LinkedList& other) {
     other.sz = s;
 }
 
-template<typename T> void LinkedList<T>::clear() {
+template<typename T>
+void LinkedList<T>::clear() {
     while (head) {
         ListNode<T>* next = head->next;
         delete head;
@@ -57,31 +68,38 @@ template<typename T> void LinkedList<T>::clear() {
     sz = 0;
 }
 
-template<typename T> typename LinkedList<T>::iterator LinkedList<T>::begin() {
+template<typename T>
+typename LinkedList<T>::iterator LinkedList<T>::begin() {
     return iterator(head, this);
 }
 
-template<typename T> typename LinkedList<T>::iterator LinkedList<T>::end() {
+template<typename T>
+typename LinkedList<T>::iterator LinkedList<T>::end() {
     return iterator(0, this);
 }
 
-template<typename T> typename LinkedList<T>::const_iterator LinkedList<T>::begin() const {
+template<typename T>
+typename LinkedList<T>::const_iterator LinkedList<T>::begin() const {
     return const_iterator(head, this);
 }
 
-template<typename T> typename LinkedList<T>::const_iterator LinkedList<T>::end() const {
+template<typename T>
+typename LinkedList<T>::const_iterator LinkedList<T>::end() const {
     return const_iterator(0, this);
 }
 
-template<typename T> typename LinkedList<T>::const_iterator LinkedList<T>::cbegin() const {
+template<typename T>
+typename LinkedList<T>::const_iterator LinkedList<T>::cbegin() const {
     return const_iterator(head, this);
 }
 
-template<typename T> typename LinkedList<T>::const_iterator LinkedList<T>::cend() const {
+template<typename T>
+typename LinkedList<T>::const_iterator LinkedList<T>::cend() const {
     return const_iterator(0, this);
 }
 
-template<typename T> void LinkedList<T>::push_front(const T& value) {
+template<typename T>
+void LinkedList<T>::push_front(const T& value) {
     ListNode<T>* node = new ListNode<T>(value, 0, head);
     if (head) head->prev = node;
     else tail = node;
@@ -89,7 +107,8 @@ template<typename T> void LinkedList<T>::push_front(const T& value) {
     ++sz;
 }
 
-template<typename T> void LinkedList<T>::push_back(const T& value) {
+template<typename T>
+void LinkedList<T>::push_back(const T& value) {
     ListNode<T>* node = new ListNode<T>(value, tail, 0);
     if (tail) tail->next = node;
     else head = node;
@@ -97,15 +116,18 @@ template<typename T> void LinkedList<T>::push_back(const T& value) {
     ++sz;
 }
 
-template<typename T> void LinkedList<T>::pop_front() {
+template<typename T>
+void LinkedList<T>::pop_front() {
     if (head) erase(iterator(head, this));
 }
 
-template<typename T> void LinkedList<T>::pop_back() {
+template<typename T>
+void LinkedList<T>::pop_back() {
     if (tail) erase(iterator(tail, this));
 }
 
-template<typename T> void LinkedList<T>::insert(int pos, const T& value) {
+template<typename T>
+void LinkedList<T>::insert(int pos, const T& value) {
     if (pos <= 0) {
         push_front(value);
         return;
@@ -124,7 +146,8 @@ template<typename T> void LinkedList<T>::insert(int pos, const T& value) {
     ++sz;
 }
 
-template<typename T> bool LinkedList<T>::insert_after(const T& key, const T& value) {
+template<typename T>
+bool LinkedList<T>::insert_after(const T& key, const T& value) {
     ListNode<T>* cur = head;
     while (cur && !(cur->data == key)) cur = cur->next;
     if (!cur) return false;
@@ -138,7 +161,8 @@ template<typename T> bool LinkedList<T>::insert_after(const T& key, const T& val
     return true;
 }
 
-template<typename T> typename LinkedList<T>::iterator LinkedList<T>::insert(iterator pos, const T& value) {
+template<typename T>
+typename LinkedList<T>::iterator LinkedList<T>::insert(iterator pos, const T& value) {
     if (pos.node == 0) {
         push_back(value);
         return iterator(tail, this);
@@ -155,7 +179,8 @@ template<typename T> typename LinkedList<T>::iterator LinkedList<T>::insert(iter
     return iterator(node, this);
 }
 
-template<typename T> bool LinkedList<T>::erase_at(int pos) {
+template<typename T>
+bool LinkedList<T>::erase_at(int pos) {
     if (pos < 0 || pos >= sz) return false;
 
     ListNode<T>* cur = head;
@@ -165,7 +190,8 @@ template<typename T> bool LinkedList<T>::erase_at(int pos) {
     return true;
 }
 
-template<typename T> bool LinkedList<T>::erase(const T& key) {
+template<typename T>
+bool LinkedList<T>::erase(const T& key) {
     for (ListNode<T>* cur = head; cur; cur = cur->next) {
         if (cur->data == key) {
             erase(iterator(cur, this));
@@ -175,7 +201,8 @@ template<typename T> bool LinkedList<T>::erase(const T& key) {
     return false;
 }
 
-template<typename T> typename LinkedList<T>::iterator LinkedList<T>::erase(iterator pos) {
+template<typename T>
+typename LinkedList<T>::iterator LinkedList<T>::erase(iterator pos) {
     if (pos.node == 0 || pos.owner != this) return end();
 
     ListNode<T>* cur = pos.node;
@@ -192,40 +219,46 @@ template<typename T> typename LinkedList<T>::iterator LinkedList<T>::erase(itera
     return iterator(next, this);
 }
 
-template<typename T> typename LinkedList<T>::iterator LinkedList<T>::erase(iterator first, iterator last) {
+template<typename T>
+typename LinkedList<T>::iterator LinkedList<T>::erase(iterator first, iterator last) {
     while (first != last) first = erase(first);
     return first;
 }
 
-template<typename T> typename LinkedList<T>::iterator LinkedList<T>::find(const T& key) {
+template<typename T>
+typename LinkedList<T>::iterator LinkedList<T>::find(const T& key) {
     for (ListNode<T>* cur = head; cur; cur = cur->next) {
         if (cur->data == key) return iterator(cur, this);
     }
     return iterator(0, this);
 }
 
-template<typename T> typename LinkedList<T>::const_iterator LinkedList<T>::find(const T& key) const {
+template<typename T>
+typename LinkedList<T>::const_iterator LinkedList<T>::find(const T& key) const {
     for (const ListNode<T>* cur = head; cur; cur = cur->next) {
         if (cur->data == key) return const_iterator(cur, this);
     }
     return const_iterator(0, this);
 }
 
-template<typename T> T& LinkedList<T>::operator[](int index) {
+template<typename T>
+T& LinkedList<T>::operator[](int index) {
     ListNode<T>* cur = head;
     for (int i = 0; i < index && cur; ++i) cur = cur->next;
     if (!cur) cur = head;
     return cur->data;
 }
 
-template<typename T> const T& LinkedList<T>::operator[](int index) const {
+template<typename T>
+const T& LinkedList<T>::operator[](int index) const {
     const ListNode<T>* cur = head;
     for (int i = 0; i < index && cur; ++i) cur = cur->next;
     if (!cur) cur = head;
     return cur->data;
 }
 
-template<typename T> T LinkedList<T>::max() const {
+template<typename T>
+T LinkedList<T>::max() const {
     if (isEmpty()) return T();
     const_iterator ci = begin();
     T result = *ci;
@@ -236,7 +269,8 @@ template<typename T> T LinkedList<T>::max() const {
     return result;
 }
 
-template<typename T> T LinkedList<T>::min() const {
+template<typename T>
+T LinkedList<T>::min() const {
     if (isEmpty()) return T();
     const_iterator ci = begin();
     T result = *ci;
@@ -247,24 +281,75 @@ template<typename T> T LinkedList<T>::min() const {
     return result;
 }
 
-template<typename T> void LinkedList<T>::sort() {
-    if (sz < 2) return;
+template<typename T>
+ListNode<T>* LinkedList<T>::mergeRec(ListNode<T>* a, ListNode<T>* b) {
+    ListNode<T>* resultHead = 0;
+    ListNode<T>* resultTail = 0;
 
-    bool swapped = true;
-    while (swapped) {
-        swapped = false;
-        for (ListNode<T>* cur = head; cur && cur->next; cur = cur->next) {
-            if (cur->next->data < cur->data) {
-                T tmp = cur->data;
-                cur->data = cur->next->data;
-                cur->next->data = tmp;
-                swapped = true;
-            }
+    while (a && b) {
+        ListNode<T>* pick;
+        if (b->data < a->data) {
+            pick = b;
+            b = b->next;
+        } else {
+            pick = a;
+            a = a->next;
         }
+
+        pick->prev = resultTail;
+        pick->next = 0;
+
+        if (resultTail) resultTail->next = pick;
+        else resultHead = pick;
+
+        resultTail = pick;
     }
+
+    ListNode<T>* rest = a ? a : b;
+    if (rest) {
+        rest->prev = resultTail;
+        if (resultTail) resultTail->next = rest;
+        else resultHead = rest;
+    }
+
+    return resultHead;
 }
 
-template<typename T> bool LinkedList<T>::operator==(const LinkedList& other) const {
+template<typename T>
+ListNode<T>* LinkedList<T>::mergeSortRec(ListNode<T>* node) {
+    if (!node || !node->next) return node;
+
+    ListNode<T>* slow = node;
+    ListNode<T>* fast = node->next;
+
+    while (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+
+    ListNode<T>* second = slow->next;
+    slow->next = 0;
+    if (second) second->prev = 0;
+
+    ListNode<T>* left = mergeSortRec(node);
+    ListNode<T>* right = mergeSortRec(second);
+
+    return mergeRec(left, right);
+}
+
+template<typename T>
+void LinkedList<T>::sort() {
+    if (sz < 2) return;
+
+    head = mergeSortRec(head);
+
+    ListNode<T>* cur = head;
+    while (cur->next) cur = cur->next;
+    tail = cur;
+}
+
+template<typename T>
+bool LinkedList<T>::operator==(const LinkedList& other) const {
     if (sz != other.sz) return false;
 
     const_iterator a = begin();
@@ -277,11 +362,13 @@ template<typename T> bool LinkedList<T>::operator==(const LinkedList& other) con
     return true;
 }
 
-template<typename T> bool LinkedList<T>::operator!=(const LinkedList& other) const {
+template<typename T>
+bool LinkedList<T>::operator!=(const LinkedList& other) const {
     return !(*this == other);
 }
 
-template<typename T> LinkedList<T>& LinkedList<T>::operator+=(const LinkedList& other) {
+template<typename T>
+LinkedList<T>& LinkedList<T>::operator+=(const LinkedList& other) {
     LinkedList tmp(other);
     for (const_iterator ci = tmp.begin(); ci != tmp.end(); ++ci) {
         push_back(*ci);
@@ -289,7 +376,8 @@ template<typename T> LinkedList<T>& LinkedList<T>::operator+=(const LinkedList& 
     return *this;
 }
 
-template<typename T> LinkedList<T> LinkedList<T>::operator+(const LinkedList& other) const {
+template<typename T>
+LinkedList<T> LinkedList<T>::operator+(const LinkedList& other) const {
     LinkedList result(*this);
     result += other;
     return result;

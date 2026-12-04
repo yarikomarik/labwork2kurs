@@ -1,0 +1,1 @@
+add_executable(lab5_list LinkedList.cpp LinkedList.h main.cpp)
